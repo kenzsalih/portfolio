@@ -1,4 +1,4 @@
-export type ProjectStatus = "In progress" | "Shipped" | "Archived";
+export type ProjectStatus = "Live" | "Completed" | "In progress" | "Archived";
 
 export type ProjectAsset = {
   src: string;
@@ -45,7 +45,7 @@ export type NarrativeBlock = {
 export type ProjectContentBlock =
   | NarrativeBlock
   | { type: "engineering-highlights"; items: EngineeringHighlight[] }
-  | { type: "technical-challenges"; items: TechnicalChallenge[] }
+  | { type: "technical-challenges"; title?: string; items: TechnicalChallenge[] }
   | { type: "features"; items: ProjectFeature[] }
   | { type: "technology-groups"; groups: TechnologyGroup[] }
   | { type: "gallery"; screenshots: ProjectAsset[] }
@@ -67,6 +67,8 @@ export type Project = {
   thumbnail?: ProjectAsset;
   github?: string;
   liveDemo?: string;
+  /** Short honest caveat shown under the project intro, e.g. launch status. */
+  note?: string;
   featured: boolean;
   order: number;
   content?: ProjectContentBlock[];

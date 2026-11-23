@@ -5,19 +5,12 @@ import Link from "next/link";
 import { ExternalLink, Github } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/badge";
 import { Tag } from "@/components/ui/tag";
 import { hoverLift } from "@/components/shared/motion";
 import type { Project } from "@/lib/project-types";
-import { cn } from "@/lib/utils";
 
 type ProjectCardProps = { project: Project; index?: number };
-
-const statusClasses: Record<Project["status"], string> = {
-  "In progress": "bg-warning/10 text-warning",
-  Shipped: "bg-success/10 text-success",
-  Archived: "bg-muted text-muted-foreground",
-};
 
 export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -37,8 +30,8 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
       </div> : <div className="flex aspect-[16/10] items-end border-b border-border bg-muted/60 p-5"><span className="font-mono text-xs tracking-[0.12em] text-muted-foreground">PROJECT / NO PREVIEW</span></div>}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <div><p className="type-label">{project.projectType}{project.year ? ` · ${project.year}` : ""}</p><h3 className="type-title mt-2">{project.title}</h3></div>
-          <Badge className={cn("shrink-0", statusClasses[project.status])}>{project.status}</Badge>
+          <div><p className="type-eyebrow">{project.projectType}{project.year ? ` · ${project.year}` : ""}</p><h3 className="type-title mt-2">{project.title}</h3></div>
+          <StatusBadge status={project.status} className="shrink-0" />
         </div>
         <p className="type-caption mt-3 max-w-md">{project.shortDescription}</p>
         {project.technologies.length ? <div className="mt-6 flex flex-wrap gap-2">{project.technologies.slice(0, 4).map((technology) => <Tag key={technology}>{technology}</Tag>)}</div> : null}

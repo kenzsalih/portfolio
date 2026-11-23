@@ -15,7 +15,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
   return <Section id="work" aria-labelledby="projects-heading" className="scroll-mt-24">
     <Container size="wide">
       <motion.div initial={prefersReducedMotion ? "visible" : "hidden"} whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={motionVariants.fadeUp}>
-        <SectionHeading eyebrow="Selected work" title="Projects shaped with care." description="A focused collection of placeholder projects. The structure is ready for complete case studies and real product outcomes." />
+        <SectionHeading eyebrow="Selected work" title="Projects shaped with care." description="A bilingual fabric shop, a live e-commerce platform, an embedded machine-learning device, and a browser game portal, each with the decisions behind it." />
       </motion.div>
       <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
         {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}

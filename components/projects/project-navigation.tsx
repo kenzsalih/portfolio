@@ -12,7 +12,7 @@ export function ProjectNavigation({ previous, next }: { previous?: Project; next
 function ProjectDirection({ project, direction }: { project?: Project; direction: "previous" | "next" }) {
   const isPrevious = direction === "previous";
   const label = isPrevious ? "Previous project" : "Next project";
-  if (!project) return <div className="hidden min-h-32 rounded-xl border border-dashed border-border md:block" aria-hidden="true" />;
+  if (!project) return <div className="hidden md:block" aria-hidden="true" />;
   const Icon = isPrevious ? ArrowLeft : ArrowRight;
   return <Link href={`/projects/${project.slug}`} className="group flex min-h-32 flex-col justify-center rounded-xl border border-border bg-card p-5 shadow-soft-sm transition-[transform,border-color,box-shadow] duration-base ease-out-expo hover:-translate-y-1 hover:border-accent/25 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"><span className="type-label flex items-center gap-2">{isPrevious ? <ArrowLeft className="size-3.5" aria-hidden="true" /> : null}{label}{!isPrevious ? <ArrowRight className="size-3.5" aria-hidden="true" /> : null}</span><span className="type-title mt-3">{project.title}</span></Link>;
 }

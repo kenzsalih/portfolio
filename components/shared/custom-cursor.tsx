@@ -9,6 +9,8 @@ export function CustomCursor() {
     const mediaQuery = window.matchMedia("(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)");
     const onPointerMove = (event: PointerEvent) => {
       cursorRef.current?.style.setProperty("transform", `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`);
+      const overField = event.target instanceof Element && Boolean(event.target.closest('input, textarea, select, [contenteditable="true"]'));
+      cursorRef.current?.setAttribute("data-over-field", String(overField));
       if (!cursorRef.current?.dataset.visible) {
         cursorRef.current?.setAttribute("data-visible", "true");
       }

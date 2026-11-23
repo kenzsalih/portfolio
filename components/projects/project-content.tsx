@@ -18,7 +18,7 @@ function ProjectContentBlockRenderer({ block, projectTitle }: { block: ProjectCo
   switch (block.type) {
     case "narrative": return <ProjectNarrative eyebrow={block.eyebrow} title={block.title}>{block.content}</ProjectNarrative>;
     case "engineering-highlights": return block.items.length ? <EngineeringGrid items={block.items} /> : null;
-    case "technical-challenges": return block.items.length ? <ChallengeTimeline challenges={block.items} /> : null;
+    case "technical-challenges": return block.items.length ? <ChallengeTimeline challenges={block.items} title={block.title} /> : null;
     case "features": return block.items.length ? <FeatureGrid features={block.items} /> : null;
     case "technology-groups": return block.groups.length ? <TechnologyGroups groups={block.groups} /> : null;
     case "gallery": return block.screenshots.length ? <ProjectGallery screenshots={block.screenshots} title={projectTitle} /> : null;

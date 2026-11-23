@@ -1,7 +1,7 @@
 import { PageBackground } from "@/components/layout/page-background";
 import { Navigation } from "@/components/layout/navigation";
+import { Footer } from "@/components/layout/footer";
 import { ScrollRestoration } from "@/components/shared/scroll-restoration";
-import { CustomCursor } from "@/components/shared/custom-cursor";
 
 type AppShellProps = Readonly<{ children: React.ReactNode }>;
 
@@ -9,7 +9,6 @@ export function AppShell({ children }: AppShellProps) {
   return (
     <div className="relative isolate min-h-screen overflow-x-clip">
       <ScrollRestoration />
-      <CustomCursor />
       <PageBackground />
       <a
         href="#main-content"
@@ -21,6 +20,7 @@ export function AppShell({ children }: AppShellProps) {
       <main id="main-content" tabIndex={-1} className="relative z-base outline-none">
         {children}
       </main>
+      <Footer />
     </div>
   );
 }

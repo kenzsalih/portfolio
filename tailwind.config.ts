@@ -9,6 +9,7 @@ const config: Config = {
         sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
         mono: ["var(--font-mono)", ...defaultTheme.fontFamily.mono],
         display: ["var(--font-display)", ...defaultTheme.fontFamily.serif],
+        role: ["var(--font-role)", ...defaultTheme.fontFamily.mono],
       },
       colors: {
         background: "hsl(var(--background) / <alpha-value>)",
@@ -28,6 +29,7 @@ const config: Config = {
         },
         success: "hsl(var(--success) / <alpha-value>)",
         warning: "hsl(var(--warning) / <alpha-value>)",
+        info: "hsl(var(--info) / <alpha-value>)",
         destructive: "hsl(var(--destructive) / <alpha-value>)",
       },
       borderRadius: {

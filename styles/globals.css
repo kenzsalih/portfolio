@@ -15,14 +15,15 @@
     --accent-foreground: 222 28% 7%;
     --success: 152 58% 54%;
     --warning: 38 92% 58%;
+    --info: 205 85% 64%;
     --destructive: 0 78% 64%;
 
     --radius-lg: 0.75rem;
     --radius-xl: 1rem;
     --radius-2xl: 1.5rem;
-    --shadow-soft-sm: 0 1px 2px hsl(222 47% 11% / 0.04);
-    --shadow-soft: 0 8px 30px hsl(222 47% 11% / 0.07);
-    --shadow-elevated: 0 20px 50px hsl(222 47% 11% / 0.12);
+    --shadow-soft-sm: 0 1px 2px hsl(0 0% 0% / 0.35), 0 2px 8px -2px hsl(0 0% 0% / 0.3);
+    --shadow-soft: 0 2px 6px hsl(0 0% 0% / 0.3), 0 14px 32px -10px hsl(0 0% 0% / 0.6);
+    --shadow-elevated: 0 4px 12px hsl(0 0% 0% / 0.35), 0 28px 64px -16px hsl(0 0% 0% / 0.75);
     --container-content: 72rem;
     --container-wide: 88rem;
     --duration-fast: 150ms;
@@ -55,6 +56,8 @@
   @media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
     .custom-cursor-active,
     .custom-cursor-active * { cursor: none !important; }
+    .custom-cursor-active :is(input, textarea, select, [contenteditable="true"]),
+    .custom-cursor-active :is(input, textarea, select, [contenteditable="true"]) * { cursor: auto !important; }
   }
 }
 
@@ -69,6 +72,12 @@
   .type-caption { @apply text-sm leading-6 text-muted-foreground; }
   .surface-grid { background-image: linear-gradient(hsl(var(--border) / 0.38) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.38) 1px, transparent 1px); background-size: 2.5rem 2.5rem; }
   .surface-noise { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"); }
-  .custom-cursor { position: fixed; top: 0; left: 0; z-index: 70; width: 0.4rem; height: 0.4rem; border-radius: 9999px; background: hsl(36 33% 96%); box-shadow: 0 0 0.45rem hsl(var(--accent) / 0.9), 0 0 1.1rem hsl(var(--accent) / 0.32); opacity: 0; pointer-events: none; will-change: transform; transition: opacity var(--duration-fast) var(--ease-out-quart); }
+  .custom-cursor { position: fixed; top: 0; left: 0; z-index: 70; width: 0.4rem; height: 0.4rem; border-radius: 9999px; background: hsl(0 0% 100%); mix-blend-mode: difference; opacity: 0; pointer-events: none; will-change: transform; transition: opacity var(--duration-fast) var(--ease-out-quart); }
   .custom-cursor[data-visible="true"] { opacity: 1; }
+  .custom-cursor[data-visible="true"][data-over-field="true"] { opacity: 0; }
+}
+
+@layer components {
+  .typed-caret { display: inline-block; width: 0.06em; height: 0.82em; margin-left: 0.08em; vertical-align: -0.04em; background: currentColor; animation: caret-blink 1s steps(1) infinite; }
+  @keyframes caret-blink { 50% { opacity: 0; } }
 }
