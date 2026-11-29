@@ -81,3 +81,7 @@
   .typed-caret { display: inline-block; width: 0.06em; height: 0.82em; margin-left: 0.08em; vertical-align: -0.04em; background: currentColor; animation: caret-blink 1s steps(1) infinite; }
   @keyframes caret-blink { 50% { opacity: 0; } }
 }
+
+/* Side Quests player filling the window: lift the page above the sticky header and stop the page scrolling behind it. */
+html[data-game-expanded] { overflow: hidden; }
+html[data-game-expanded] #main-content { z-index: var(--z-modal); }

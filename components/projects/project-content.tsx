@@ -1,4 +1,6 @@
 import { ChallengeTimeline } from "@/components/projects/challenge-timeline";
+import { CliAndWeb } from "@/components/projects/cli-and-web";
+import { DecisionPlayground } from "@/components/projects/decision-playground";
 import { EngineeringGrid } from "@/components/projects/engineering-grid";
 import { FeatureGrid } from "@/components/projects/feature-grid";
 import { LessonsLearned } from "@/components/projects/lessons-learned";
@@ -21,8 +23,10 @@ function ProjectContentBlockRenderer({ block, projectTitle }: { block: ProjectCo
     case "technical-challenges": return block.items.length ? <ChallengeTimeline challenges={block.items} title={block.title} /> : null;
     case "features": return block.items.length ? <FeatureGrid features={block.items} /> : null;
     case "technology-groups": return block.groups.length ? <TechnologyGroups groups={block.groups} /> : null;
-    case "gallery": return block.screenshots.length ? <ProjectGallery screenshots={block.screenshots} title={projectTitle} /> : null;
+    case "gallery": return block.screenshots.length ? <ProjectGallery screenshots={block.screenshots} title={projectTitle} eyebrow={block.eyebrow} heading={block.title} /> : null;
     case "results": return block.metrics.length ? <ResultMetrics metrics={block.metrics} /> : null;
     case "lessons": return block.lessons.length ? <LessonsLearned lessons={block.lessons} /> : null;
+    case "decision-playground": return <DecisionPlayground eyebrow={block.eyebrow} title={block.title} content={block.content} />;
+    case "cli-and-web": return <CliAndWeb eyebrow={block.eyebrow} title={block.title} content={block.content} transcript={block.transcript} screenshot={block.screenshot} />;
   }
 }

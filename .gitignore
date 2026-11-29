@@ -16,3 +16,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# local secrets and tool settings
+.env
+.claude/settings.local.json

@@ -3,6 +3,8 @@ export type ProjectStatus = "Live" | "Completed" | "In progress" | "Archived";
 export type ProjectAsset = {
   src: string;
   alt: string;
+  /** Optional video; `src` is then used as its poster and thumbnail. */
+  video?: string;
 };
 
 export type EngineeringHighlight = {
@@ -48,9 +50,13 @@ export type ProjectContentBlock =
   | { type: "technical-challenges"; title?: string; items: TechnicalChallenge[] }
   | { type: "features"; items: ProjectFeature[] }
   | { type: "technology-groups"; groups: TechnologyGroup[] }
-  | { type: "gallery"; screenshots: ProjectAsset[] }
+  | { type: "gallery"; eyebrow?: string; title?: string; screenshots: ProjectAsset[] }
   | { type: "results"; metrics: ResultMetric[] }
-  | { type: "lessons"; lessons: string[] };
+  | { type: "lessons"; lessons: string[] }
+  /** Decision Companion Engine: a live, in-page version of the engine's weighted-sum maths. */
+  | { type: "decision-playground"; eyebrow: string; title: string; content: string }
+  /** A real terminal transcript next to a screenshot of the same tool on the web. */
+  | { type: "cli-and-web"; eyebrow: string; title: string; content: string; transcript: string; screenshot: ProjectAsset };
 
 export type Project = {
   id: string;

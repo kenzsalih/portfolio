@@ -48,55 +48,44 @@ export const projects: Project[] = [
     id: "project-recent-creations",
     slug: "recent-creations",
     title: "Recent Creations",
-    shortDescription: "A storefront and operations workspace for a handmade children’s-products business.",
-    longDescription: "Recent Creations combines a customer-facing catalog with internal product, category, and order-management views for a handmade children’s-products business.",
-    projectType: "Commerce platform",
+    shortDescription: "An online shop for a handmade baby and kids’ brand, plus the phone app its owner runs it from.",
+    longDescription: "Recent Creations sells handmade baby beds, cradles and children’s clothing online. Customers browse and pay on the website; the owner manages products, categories and orders from an Android app.",
+    projectType: "Commerce platform & admin app",
     status: "Live",
-    technologies: [],
-    categories: ["Commerce", "Operations"],
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "React Native (Expo)", "Razorpay"],
+    categories: ["Commerce", "Mobile", "Operations"],
     highlights: [],
-    thumbnail: { src: "/projects/recent-creations/storefront-home.png", alt: "Recent Creations customer storefront showing handmade children’s products" },
+    thumbnail: { src: "/projects/recent-creations/storefront-home.png", alt: "Recent Creations storefront home page featuring a handmade baby bed" },
+    liveDemo: "https://recent-creations-eight.vercel.app",
+    note: "Catalogue in progress: the owner hasn’t uploaded the real collection yet, so the live shop is running on test listings for now.",
     featured: true,
     order: 1,
     content: [
-      { type: "narrative", eyebrow: "The challenge", title: "A real problem, clarified.", content: "Recent Creations needed a clear way to present made-to-order products to customers while giving the business a separate place to manage products, categories, and orders." },
-      { type: "narrative", eyebrow: "The solution", title: "A deliberate path forward.", content: "The project provides two focused surfaces: a customer storefront for collection browsing, catalog filtering, and cart review; and an operations workspace for product, category, and order management." },
-      { type: "engineering-highlights", items: [
-        { icon: "architecture", title: "Focused product surfaces", description: "Customer browsing and business operations are presented as distinct interfaces, each organized around its own tasks." },
-        { icon: "maintainability", title: "Structured catalog views", description: "Products, categories, stock, publication status, and order data are shown in dedicated management views." },
-        { icon: "scalability", title: "Operational visibility", description: "Order status, payment status, totals, and customer details are visible together in the order board." },
-      ] },
-      { type: "technical-challenges", items: [
-        { problem: "Help customers browse a varied catalog without losing the handmade character of the brand.", approach: "Organized the storefront around collections, category navigation, product search, and sorting controls.", outcome: "Customers can move from curated collections to a searchable catalog and cart review flow." },
-        { problem: "Make routine catalog updates visible to the business.", approach: "Provided product and category management views with search, status, category, stock, ordering, and featured-state information.", outcome: "Catalog information is surfaced in a single operational interface instead of being hidden in the storefront." },
-        { problem: "Keep order fulfillment information easy to scan.", approach: "Built an orders board that combines customer details, order totals, production status, payment status, and filters.", outcome: "The current state of each order is visible from the board without opening a separate view first." },
-      ] },
-      { type: "features", items: [
-        { icon: "workflow", title: "Customer storefront", description: "A homepage and curated collection views introduce the product range and guide customers toward browsing." },
-        { icon: "insight", title: "Catalog discovery", description: "Category navigation, product search, filtering, and sorting support exploration across the catalog." },
-        { icon: "system", title: "Cart review", description: "A side-panel cart shows selected items, quantities, subtotals, and product personalization details." },
-        { icon: "quality", title: "Business operations", description: "Dedicated views support products, categories, and orders, including product status, stock, and fulfillment states." },
-      ] },
+      { type: "narrative", eyebrow: "The business", title: "Handmade, made to order, run from a phone.", content: "Recent Creations makes baby beds, cradles, frocks and prayer wear by hand, and took orders through Instagram and WhatsApp. The owner wanted a real shop where customers can browse and pay, and a way to run it without sitting at a computer." },
       { type: "gallery", screenshots: [
-        { src: "/projects/recent-creations/storefront-home.png", alt: "Recent Creations storefront home page" },
-        { src: "/projects/recent-creations/collections.png", alt: "Recent Creations curated collections page" },
-        { src: "/projects/recent-creations/value-proposition.png", alt: "Recent Creations product quality and customization section" },
-        { src: "/projects/recent-creations/catalog.png", alt: "Recent Creations catalog with category navigation, search, and sorting" },
-        { src: "/projects/recent-creations/cart.png", alt: "Recent Creations shopping cart drawer" },
-        { src: "/projects/recent-creations/admin-products.png", alt: "Recent Creations admin products management screen" },
-        { src: "/projects/recent-creations/admin-categories.png", alt: "Recent Creations admin categories management screen" },
-        { src: "/projects/recent-creations/admin-orders.png", alt: "Recent Creations admin orders board" },
+        { src: "/projects/recent-creations/storefront-home.png", alt: "Recent Creations home page with a featured handmade baby bed" },
+        { src: "/projects/recent-creations/admin-app.png", alt: "Admin app on phones: dashboard with revenue and order counts, product list, and category list" },
+        { src: "/projects/recent-creations/categories.png", alt: "Shop by category grid: baby products, kids clothing, maxi, prayer dresses, bed sheets and bags" },
+        { src: "/projects/recent-creations/product.png", alt: "Product page with price, made-to-order status and add to cart" },
+        { src: "/projects/recent-creations/cart.png", alt: "Shopping bag drawer with subtotal and checkout" },
+        { src: "/projects/recent-creations/storefront-mobile.png", alt: "Recent Creations storefront on phones: home, categories and a product page" },
       ] },
-      { type: "results", metrics: [
-        { label: "Customer experience", value: "Storefront", description: "Home, collections, catalog browsing, and cart review are implemented." },
-        { label: "Catalog operations", value: "Products", description: "Products can be viewed with category, stock, status, and pricing information." },
-        { label: "Category control", value: "Categories", description: "Category order, active state, and featured state are represented in the admin view." },
-        { label: "Order visibility", value: "Orders", description: "Order, payment, and fulfillment statuses are visible in the operations board." },
+      { type: "narrative", eyebrow: "The owner’s side", title: "No web dashboard. An app instead.", content: "I replaced the first web admin with an Expo app, because the owner manages the shop from a phone. A product photo goes from the camera straight to Cloudinary, stock and prices are edited in place, and orders move from pending through production to delivered. A push notification arrives the moment a paid order comes in. The website and the app share one API, so the business rules live in one place." },
+      { type: "technical-challenges", title: "The parts that had to be right.", items: [
+        { problem: "Razorpay confirms a payment twice: once from the customer’s browser and once from a server webhook, in either order, and sometimes only one of them arrives.", approach: "Both paths verify Razorpay’s signature and then call the same idempotent step that records the order, reduces stock and sends the notification.", outcome: "Each payment becomes exactly one order, even if the customer closes the tab right after paying." },
+        { problem: "Every piece is made to order, often in a colour the customer chooses, so a plain “add to cart” loses information the owner needs.", approach: "Products carry colour options and variants, and the chosen colour travels with the cart line into the order.", outcome: "The order the owner opens says exactly what to make." },
+        { problem: "Mixing demo data into the live shop would have been embarrassing and hard to undo.", approach: "Split production and development into separate Neon databases, with a seed script that only creates the admin account and never touches products.", outcome: "The live catalogue holds only the owner’s real stock." },
+      ] },
+      { type: "technology-groups", groups: [
+        { label: "Storefront & API", technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Auth.js", "Zod"] },
+        { label: "Data & services", technologies: ["PostgreSQL (Neon)", "Prisma", "Razorpay", "Cloudinary", "Resend"] },
+        { label: "Admin app", technologies: ["React Native", "Expo", "TanStack Query", "Expo push notifications"] },
+        { label: "Hosting", technologies: ["Vercel", "EAS Build"] },
       ] },
       { type: "lessons", lessons: [
-        "Keeping storefront and operations workflows separate avoids forcing business-management concerns into the customer journey.",
-        "Catalog and order states need to be readable at a glance when the business is managing physical, made-to-order products.",
-        "A consistent visual system across customer and admin interfaces makes different workflows feel part of the same product."], },
+        "Ask where the owner will actually do the work. Building the admin as a phone app instead of a web dashboard changed the whole architecture, for the better.",
+        "Payment callbacks are not events you get once, in order. Designing the order step to be safe to repeat removed a whole class of bugs.",
+      ] },
     ],
   },
   {
@@ -111,12 +100,19 @@ export const projects: Project[] = [
     technologies: ["Python", "Random Forest", "MFCC", "Raspberry Pi"],
     categories: ["Embedded systems", "Machine learning", "Agricultural monitoring"],
     highlights: [],
+    thumbnail: { src: "/projects/detectme/prototype-breadboard.jpg", alt: "DetectMe prototype: Raspberry Pi wired to a breadboard with a green indicator LED lit" },
     github: "https://github.com/kenzsalih/DetectME",
+    note: "We were a little too busy bringing the device to life to remember to photograph the finished product. The final device made it all the way to college, but unfortunately, we missed the one thing every project needs — a decent final photo ;)\n\nFor now, here’s a glimpse of the device in its unfinished form. Consider it a behind-the-scenes look at the build!",
     featured: true,
     order: 2,
     content: [
       { type: "narrative", eyebrow: "The challenge", title: "Early detection, before visible damage.", content: "Pseudostem weevil activity occurs inside banana and plantain stems, where visual inspection can be too late. Existing detection methods can be slow, labor-intensive, or dependent on specialist knowledge." },
       { type: "narrative", eyebrow: "The solution", title: "Acoustic sensing at the edge.", content: "DetectMe uses a microphone to capture internal acoustic activity, processes the audio on Raspberry Pi hardware, and classifies weevil presence with MFCC features and a Random Forest model. LED indicators provide a direct result in the field." },
+      { type: "gallery", eyebrow: "Behind the scenes", title: "The build, before the case went on.", screenshots: [
+        { src: "/projects/detectme/prototype-running.jpg", video: "/projects/detectme/prototype-running.mp4", alt: "Video: the DetectMe prototype running, with its green indicator LED lit on the breadboard" },
+        { src: "/projects/detectme/prototype-breadboard.jpg", alt: "Raspberry Pi 3 wired to a breadboard with resistors and indicator LEDs" },
+        { src: "/projects/detectme/prototype-enclosure.jpg", alt: "The Raspberry Pi and breadboard fitted into a clear plastic enclosure" },
+      ] },
       { type: "engineering-highlights", items: [
         { icon: "architecture", title: "Layered detection pipeline", description: "Sensing, preprocessing, feature extraction, classification, and feedback are separated into clear stages." },
         { icon: "performance", title: "Edge-friendly inference", description: "MFCC features and the final Random Forest model keep the detection pipeline suited to Raspberry Pi hardware." },
@@ -153,59 +149,91 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "project-epic-games-portal",
-    slug: "epic-games-portal",
-    title: "Epic Games Portal",
-    shortDescription: "A browser-based JavaScript portal for intentionally pointless, procedural mini-games.",
-    longDescription: "Epic Games Portal hosts experimental browser games created for a Useless Project competition, including a procedural maze game and a shooter where projectile accuracy is intentionally sabotaged.",
-    projectType: "Browser game portal",
-    status: "In progress",
-    technologies: ["HTML5", "CSS3", "JavaScript", "HTML5 Canvas"],
-    categories: ["Game development", "Creative coding", "Web application"],
+    id: "project-decision-companion-engine",
+    slug: "decision-companion-engine",
+    title: "Decision Companion Engine",
+    shortDescription: "A decision engine that ranks options across weighted criteria and shows exactly how every score was worked out.",
+    longDescription: "Decision Companion Engine is a deterministic, explainable multi-criteria decision tool written in Python: a command-line app first, with a web page that runs the same engine in the browser.",
+    projectType: "Decision engine · CLI + web",
+    status: "Completed",
+    year: 2026,
+    technologies: ["Python", "Pyodide", "pytest", "GitHub Actions", "JavaScript"],
+    categories: ["Algorithms", "Developer tools"],
     highlights: [],
-    thumbnail: { src: "/projects/epic-games-portal/portal-placeholder.svg", alt: "Temporary interface preview for Epic Games Portal" },
-    featured: false,
+    thumbnail: { src: "/projects/decision-companion-engine/results.png", alt: "Decision Companion Engine results: DigitalOcean ranked first at 0.700, each score split into coloured parts per criterion" },
+    github: "https://github.com/kenzsalih/Decision_Engine",
+    liveDemo: "https://kenzsalih.github.io/Decision_Engine/web/",
+    featured: true,
     order: 3,
     content: [
-      { type: "narrative", eyebrow: "The brief", title: "A competition prompt without a practical goal.", content: "The project needed to turn a deliberately useless-game competition prompt into browser experiences that were still interactive, understandable, and worth replaying." },
-      { type: "features", items: [
-        { icon: "workflow", title: "Multi-game portal", description: "A browser-based entry point groups multiple humorous game concepts in one project." },
-        { icon: "insight", title: "Procedural maze rounds", description: "Maze layouts, exits, timers, and round regeneration introduce a different game state each session." },
-        { icon: "system", title: "0% Accuracy Shooter", description: "Randomized bullet directions intentionally undermine aiming and define the game’s core joke." },
-        { icon: "quality", title: "Keyboard HUD interaction", description: "Keyboard movement, timer feedback, and a win counter support the maze’s playable loop." },
+      { type: "narrative", eyebrow: "The brief", title: "Help someone decide, and show your working.", content: "This started as a campus placement assignment: build something that helps a person choose between options. Most of us decide by gut feeling and a mental list of pros and cons. I wanted a tool that makes that list explicit, and that never asks to be trusted. Every number it produces can be traced back to the input, and the same input always gives the same answer." },
+      { type: "decision-playground", eyebrow: "Try the model", title: "Move a weight. Watch the ranking explain itself.", content: "Each option gets a score out of 1: every criterion is rescaled from 0 to 1 among the options being compared, multiplied by its weight, and the parts are added up. Turn on a hard limit and the options that break it are removed before any scoring happens, which can change who wins in ways a plain weighted sum would hide." },
+      { type: "cli-and-web", eyebrow: "Two ways in", title: "A command-line tool first. A web page so anyone can try it.", content: "The engine was built and used as a Python command-line tool: it asks for your options and criteria, then prints a ranked table that breaks every score down by criterion. A CLI asks a lot of a reviewer, though: clone the repo, have Python installed, run it in a terminal. So I added a web page that loads the same Python engine in the browser through Pyodide. It isn’t a JavaScript rewrite that could drift from the original, and decisions saved as JSON work in both.", transcript: `=== Decision Companion Engine ===
+Deterministic MCDA decision system
+
+Select mode:
+1. Run cloud provider example
+2. Create your own decision
+3. Load a decision from a JSON file
+4. Exit
+Enter choice: 1
+
+=== Surviving Options ===
+- AWS
+- GCP
+- Azure
+- DigitalOcean
+
+=== Ranking ===
+
+Rank 1 - DigitalOcean (Score: 0.700000)
+
+Criterion              Value   Utility  Weight  Contribution
+------------------------------------------------------------
+cost_per_month         80      1.000    0.400   0.400
+latency_ms             70      1.000    0.300   0.300
+availability_percent   99.8    0.000    0.200   0.000
+region_support_india   False   0.000    0.100   0.000
+
+Rank 2 - AWS (Score: 0.589324)
+
+Criterion              Value   Utility  Weight  Contribution
+------------------------------------------------------------
+cost_per_month         110     0.400    0.400   0.160
+latency_ms             85      0.571    0.300   0.171
+availability_percent   99.95   0.789    0.200   0.158
+region_support_india   True    1.000    0.100   0.100
+
+Rank 3 - GCP (Score: 0.580000)
+Rank 4 - Azure (Score: 0.354887)
+
+Decision analysis complete.`, screenshot: { src: "/projects/decision-companion-engine/hero.png", alt: "The web demo's opening: a short explanation, a note that it runs the same Python engine through Pyodide, and the six pipeline steps" } },
+      { type: "technical-challenges", title: "Decisions I made, and what I turned down.", items: [
+        { problem: "Which scoring model? Methods like AHP are more sophisticated, and an AI model could sound smarter.", approach: "Chose a weighted-sum model after researching the alternatives, and kept AI and randomness out of the scoring entirely.", outcome: "Anyone can check a result with a calculator, and the same input always produces the same ranking." },
+        { problem: "A deal-breaker (say, “must cost under $120”) is different from a preference, but a weighted sum mixes them together.", approach: "Applied hard limits as a separate step before normalization, and normalized only over the options that survive.", outcome: "An excluded option can’t skew the 0–1 scale for the others, so the remaining scores stay comparable." },
+        { problem: "Floating-point scores that differ by 0.0000001 would make a tie look like a winner, and a tie could come out in any order.", approach: "Rounded scores to six decimals, treated anything within 1e-6 as a tie with dense ranking, and broke ties A–Z.", outcome: "Ties are reported honestly and the output order is fully reproducible." },
       ] },
-      { type: "narrative", eyebrow: "Implementation", title: "Browser-native by design.", content: "A lightweight HTML, CSS, and JavaScript portal hosts separate mini-game concepts. The maze uses procedural generation and round state, while the shooter makes randomized projectile behavior part of the game’s premise." },
-      { type: "engineering-highlights", items: [
-        { icon: "architecture", title: "Client-side portal", description: "Multiple game concepts are organized in one browser application with no backend or database dependency." },
-        { icon: "performance", title: "Lightweight rendering", description: "The initial implementation uses browser-native HTML5 Canvas and small maze sizes for local execution." },
-        { icon: "maintainability", title: "Iterative rendering path", description: "The project moved from colored rectangles toward image-based assets while evaluating a Three.js graphical upgrade." },
-      ] },
-      { type: "technical-challenges", items: [
-        { problem: "The original maze concept could never be completed because the exit moved away from the player.", approach: "Redesigned each round around one legitimate exit, multiple fake exits, and maze regeneration after a win or timeout.", outcome: "The maze remains intentionally uncertain while allowing players to complete a round." },
-        { problem: "The first block-based maze graphics were too limited for the intended visual direction.", approach: "Explored higher-resolution textures, lighting, and a transition from Canvas toward Three.js rendering.", outcome: "The rendering direction expanded beyond the initial colored-rectangle implementation, though the Three.js work remains exploratory." },
-        { problem: "The early Three.js migration produced a black screen instead of rendered textures.", approach: "Traced the issue to placeholder Base64 strings and identified the need for real wall, floor, and exit image assets.", outcome: "The investigation clarified the texture-loading and asset-organization requirements for the next rendering iteration." },
-      ] },
-      { type: "gallery", screenshots: [
-        { src: "/projects/epic-games-portal/portal-placeholder.svg", alt: "Temporary portal preview for Epic Games Portal" },
-        { src: "/projects/epic-games-portal/maze-placeholder.svg", alt: "Temporary maze-game preview for Epic Games Portal" },
-        { src: "/projects/epic-games-portal/shooter-placeholder.svg", alt: "Temporary shooter-game preview for Epic Games Portal" },
-      ] },
-      { type: "technology-groups", groups: [
-        { label: "Frontend", technologies: ["HTML5", "CSS3", "JavaScript"] },
-        { label: "Rendering", technologies: ["HTML5 Canvas", "Three.js (explored)"] },
-        { label: "Development", technologies: ["Visual Studio Code", "Live Server"] },
-        { label: "Runtime", technologies: ["Browser", "Local execution"] },
+      { type: "gallery", eyebrow: "The web demo", title: "Build a decision, see the calculation.", screenshots: [
+        { src: "/projects/decision-companion-engine/results.png", alt: "Results: options entered, removed by limits and ranked, then each option's score as a stacked bar per criterion" },
+        { src: "/projects/decision-companion-engine/builder.png", alt: "Decision builder: criteria cards with type, goal, weight and an optional limit for each" },
+        { src: "/projects/decision-companion-engine/hero.png", alt: "Web demo intro and the six-step pipeline: validate, parse, filter, normalize, score, rank" },
       ] },
       { type: "results", metrics: [
-        { label: "Portal", value: "Multiple games", description: "The browser application hosts more than one game concept." },
-        { label: "Maze game", value: "Playable", description: "The procedural maze evolved from intentionally impossible to randomly winnable." },
-        { label: "Shooter", value: "Prototyped", description: "A second game applies randomized projectile behavior as its central mechanic." },
-        { label: "Rendering", value: "Explored", description: "Canvas rendering was implemented and a Three.js upgrade path was investigated." },
+        { label: "Automated tests", value: "51", description: "Unit and full-pipeline tests, run on every push with Python 3.11 and 3.13." },
+        { label: "Pipeline", value: "6 layers", description: "Validate, parse, filter, normalize, score and rank, each in its own module with its own tests." },
+        { label: "Dependencies", value: "0", description: "The engine and CLI run on the Python standard library alone." },
+        { label: "Interfaces", value: "2", description: "A CLI and a web page share one engine and one JSON format." },
+      ] },
+      { type: "technology-groups", groups: [
+        { label: "Engine & CLI", technologies: ["Python 3.10+", "Dataclasses", "Standard library only"] },
+        { label: "Web demo", technologies: ["Pyodide (Python in the browser)", "Vanilla JavaScript", "HTML & CSS", "GitHub Pages"] },
+        { label: "Quality", technologies: ["pytest", "JSON test fixtures", "GitHub Actions CI"] },
       ] },
       { type: "lessons", lessons: [
-        "A joke mechanic still needs clear player feedback and a stable game loop to remain engaging.",
-        "Procedural content needs explicit state rules so randomness increases replayability without making outcomes arbitrary.",
-        "Moving from primitive Canvas shapes to textured Three.js scenes makes asset loading and validation part of the rendering architecture."], },
+        "Writing down what I rejected, and why, in a research log made the design easier to defend than the code alone.",
+        "Order matters in a pipeline: filtering before normalizing is a small choice that decides whether the scores can be trusted.",
+        "If a project is hard to try, few people will try it. Putting the same engine on a web page made it something anyone can open in a few seconds.",
+      ] },
     ],
   },
 ];

@@ -13,7 +13,7 @@ export function Contact() {
   const links: ContactLink[] = [
     { label: "GitHub", detail: contact.github.replace("https://", ""), href: contact.github, icon: <Github className="size-4" aria-hidden="true" />, external: true },
     ...(contact.linkedin ? [{ label: "LinkedIn", detail: contact.linkedin.replace(/^https:\/\/(www\.)?/, ""), href: contact.linkedin, icon: <Linkedin className="size-4" aria-hidden="true" />, external: true }] : []),
-    { label: "Resume", detail: "PDF download", href: resumeHref, icon: <FileText className="size-4" aria-hidden="true" /> },
+    { label: "Resume", detail: "Skills, experience and PDF", href: resumeHref, icon: <FileText className="size-4" aria-hidden="true" /> },
   ];
 
   return <Section id="contact" aria-labelledby="contact-heading" className="scroll-mt-24">

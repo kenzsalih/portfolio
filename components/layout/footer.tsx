@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
 import { contact } from "@/constants/contact";
-import { navigationItems } from "@/constants/navigation";
+import { FooterNav } from "@/components/layout/footer-nav";
 
 const socialLinkClasses = "inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
 
@@ -15,11 +15,7 @@ export function Footer() {
         <p className="type-caption mt-3">Full-stack developer building reliable, considered software.</p>
       </div>
       <div className="flex flex-col gap-6 sm:items-end">
-        <nav aria-label="Footer navigation">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {navigationItems.map((item) => <li key={item.href}><Link href={`/${item.href}`} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link></li>)}
-          </ul>
-        </nav>
+        <FooterNav />
         <ul className="-ml-2 flex items-center gap-1 sm:-mr-2 sm:ml-0" aria-label="Social links">
           <li><a href={`mailto:${contact.email}`} aria-label="Email" className={socialLinkClasses}><Mail className="size-4" aria-hidden="true" /></a></li>
           <li><a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={socialLinkClasses}><Github className="size-4" aria-hidden="true" /></a></li>

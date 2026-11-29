@@ -3,12 +3,15 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { navigationItems, resumeHref } from "@/constants/navigation";
 import { Container } from "@/components/layout/container";
+import { useViewNavigation } from "@/components/layout/use-view-navigation";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { SIDE_QUESTS_PATH, isSlidePath } from "@/lib/view-nav";
 
 function useScrollState() {
   const [scrolled, setScrolled] = useState(false);
@@ -41,9 +44,11 @@ function useScrollState() {
 
 function useActiveSection() {
   const [activeSection, setActiveSection] = useState<string>();
+  const pathname = usePathname();
 
   useEffect(() => {
     const sections = navigationItems
+      .filter(({ href }) => href.startsWith("#"))
       .map(({ href }) => document.querySelector<HTMLElement>(href))
       .filter((section): section is HTMLElement => section !== null);
     if (!sections.length) return;
@@ -61,7 +66,7 @@ function useActiveSection() {
     return () => observer.disconnect();
   }, []);
 
-  return activeSection;
+  return pathname === SIDE_QUESTS_PATH ? SIDE_QUESTS_PATH : activeSection;
 }
 
 export function Navigation() {
@@ -72,6 +77,9 @@ export function Navigation() {
   const prefersReducedMotion = useReducedMotion();
   const activeSection = useActiveSection();
   const { progress, scrolled } = useScrollState();
+  const navigate = useViewNavigation();
+  const pathname = usePathname();
+  const items = isSlidePath(pathname) ? navigationItems : navigationItems.map((item) => ({ ...item, href: item.href.startsWith("#") ? `/${item.href}` : item.href }));
 
   useEffect(() => {
     if (!isOpen) return;
@@ -125,18 +133,18 @@ export function Navigation() {
           transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
           className={cn("flex h-14 items-center justify-between rounded-xl border px-3 transition-[background-color,box-shadow,border-color] duration-base ease-out-expo sm:h-16 sm:px-4", scrolled ? "border-border/80 bg-background/80 shadow-soft backdrop-blur-xl" : "border-transparent bg-background/50 backdrop-blur-sm")}
         >
-          <Link href="/" aria-label="Kenz Salih home" className="rounded-md px-2 py-1 font-display text-xl text-foreground transition-colors hover:text-accent">
+          <Link href="/" onClick={navigate("/")} aria-label="Kenz Salih home" className="rounded-md px-2 py-1 font-display text-xl text-foreground transition-colors hover:text-accent">
             Kenz Salih<span className="text-accent">.</span>
           </Link>
 
           <div className="hidden items-center gap-1 md:flex">
-            {navigationItems.map((item) => <NavigationLink key={item.href} {...item} active={activeSection === item.href} />)}
+            {items.map((item) => <NavigationLink key={item.href} {...item} active={activeSection === item.href || pathname === item.href} onClick={navigate(item.href)} />)}
           </div>
 
           <div className="hidden md:block">
-            <a href={resumeHref} className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-accent-foreground shadow-soft transition-[transform,background-color,box-shadow] duration-base ease-out-expo hover:-translate-y-0.5 hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            <Link href={resumeHref} aria-current={pathname === resumeHref ? "page" : undefined} className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-accent-foreground shadow-soft transition-[transform,background-color,box-shadow] duration-base ease-out-expo hover:-translate-y-0.5 hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
               Resume
-            </a>
+            </Link>
           </div>
 
           <Button ref={menuButtonRef} variant="ghost" size="sm" className="md:hidden" aria-expanded={isOpen} aria-controls={drawerId} aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"} onClick={() => setIsOpen((open) => !open)}>
@@ -146,22 +154,22 @@ export function Navigation() {
       </Container>
 
       <AnimatePresence>
-        {isOpen ? <MobileDrawer drawerId={drawerId} drawerRef={drawerRef} activeSection={activeSection} onClose={() => setIsOpen(false)} transition={drawerTransition} /> : null}
+        {isOpen ? <MobileDrawer items={items} drawerId={drawerId} drawerRef={drawerRef} activeSection={activeSection} onClose={() => setIsOpen(false)} onNavigate={navigate} transition={drawerTransition} /> : null}
       </AnimatePresence>
     </header>
   );
 }
 
-function NavigationLink({ label, href, active }: { label: string; href: string; active: boolean }) {
-  return <a href={href} aria-current={active ? "location" : undefined} className={cn("relative rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-foreground", active ? "text-foreground" : "text-muted-foreground")}>
+function NavigationLink({ label, href, active, onClick }: { label: string; href: string; active: boolean; onClick: React.MouseEventHandler<HTMLAnchorElement> }) {
+  return <a href={href} onClick={onClick} aria-current={active ? "location" : undefined} className={cn("relative rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-foreground", active ? "text-foreground" : "text-muted-foreground")}>
     {label}
     {active ? <motion.span layoutId="active-navigation-link" className="absolute inset-x-3 -bottom-0.5 h-px bg-accent" transition={{ duration: 0.25 }} /> : null}
   </a>;
 }
 
-type MobileDrawerProps = { drawerId: string; drawerRef: React.RefObject<HTMLDivElement | null>; activeSection: string | undefined; onClose: () => void; transition: { duration: number; ease?: readonly [number, number, number, number] } };
+type MobileDrawerProps = { items: readonly { label: string; href: string }[]; drawerId: string; drawerRef: React.RefObject<HTMLDivElement | null>; activeSection: string | undefined; onClose: () => void; onNavigate: (href: string) => React.MouseEventHandler<HTMLAnchorElement>; transition: { duration: number; ease?: readonly [number, number, number, number] } };
 
-function MobileDrawer({ drawerId, drawerRef, activeSection, onClose, transition }: MobileDrawerProps) {
+function MobileDrawer({ items, drawerId, drawerRef, activeSection, onClose, onNavigate, transition }: MobileDrawerProps) {
   return <motion.div className="fixed inset-0 z-overlay md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={transition}>
     <button type="button" aria-label="Close navigation menu" className="absolute inset-0 cursor-default bg-foreground/10 backdrop-blur-[1px]" onClick={onClose} />
     <motion.div ref={drawerRef} id={drawerId} role="dialog" aria-modal="true" aria-label="Navigation menu" className="absolute right-0 top-0 flex h-full w-full max-w-sm flex-col border-l border-border bg-background p-5 shadow-elevated" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={transition}>
@@ -170,9 +178,9 @@ function MobileDrawer({ drawerId, drawerRef, activeSection, onClose, transition 
         <Button variant="ghost" size="sm" aria-label="Close navigation menu" onClick={onClose}><X className="size-5" aria-hidden="true" /></Button>
       </div>
       <nav aria-label="Mobile navigation" className="mt-12 flex flex-col gap-1">
-        {navigationItems.map((item) => <a key={item.href} href={item.href} aria-current={activeSection === item.href ? "location" : undefined} onClick={onClose} className={cn("rounded-lg px-3 py-3 text-lg font-medium transition-colors hover:bg-muted hover:text-foreground", activeSection === item.href ? "bg-muted text-foreground" : "text-muted-foreground")}>{item.label}</a>)}
+        {items.map((item) => <a key={item.href} href={item.href} aria-current={activeSection === item.href ? "location" : undefined} onClick={(event) => { onNavigate(item.href)(event); onClose(); }} className={cn("rounded-lg px-3 py-3 text-lg font-medium transition-colors hover:bg-muted hover:text-foreground", activeSection === item.href ? "bg-muted text-foreground" : "text-muted-foreground")}>{item.label}</a>)}
       </nav>
-      <a href={resumeHref} onClick={onClose} className="mt-auto inline-flex h-12 items-center justify-center rounded-lg bg-accent px-5 text-base font-medium text-accent-foreground shadow-soft transition-[transform,background-color,box-shadow] duration-base ease-out-expo hover:-translate-y-0.5 hover:bg-accent/90">Resume</a>
+      <Link href={resumeHref} onClick={onClose} className="mt-auto inline-flex h-12 items-center justify-center rounded-lg bg-accent px-5 text-base font-medium text-accent-foreground shadow-soft transition-[transform,background-color,box-shadow] duration-base ease-out-expo hover:-translate-y-0.5 hover:bg-accent/90">Resume</Link>
     </motion.div>
   </motion.div>;
 }

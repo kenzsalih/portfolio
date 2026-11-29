@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { Tag } from "@/components/ui/tag";
+import { HeroCardDeck } from "@/components/sections/hero-card-deck";
 import { TypedRole } from "@/components/sections/typed-role";
 import { easing } from "@/constants/design-tokens";
 import { motionVariants } from "@/components/shared/motion";
@@ -62,73 +61,16 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          <FeaturedProject reducedMotion={prefersReducedMotion} />
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24, rotate: 2 }}
+            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.7, ease: easing.outExpo, delay: prefersReducedMotion ? 0 : 0.25 }}
+            className="relative"
+          >
+            <HeroCardDeck />
+          </motion.div>
         </div>
       </Container>
     </Section>
-  );
-}
-
-function FeaturedProject({ reducedMotion }: { reducedMotion: boolean }) {
-  return (
-    <motion.div
-      initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reducedMotion ? 0 : 0.6, ease: easing.outExpo, delay: reducedMotion ? 0 : 0.2 }}
-      className="relative mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none"
-    >
-      <Link href="/projects/hamilton-textiles" aria-label="Featured project: Hamilton Textiles, an online fabric shop and owner app. Read the case study." className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background">
-        <div className="relative pb-8 pr-10 sm:pb-12 sm:pr-16">
-          {/* Customer storefront */}
-          <BrowserFrame
-            url="hamilton-textiles.com"
-            src="/projects/hamilton-textiles/storefront-home.png"
-            aspect="aspect-[16/9]"
-            priority
-            className="relative transition-transform duration-slow ease-out-expo group-hover:-translate-y-1"
-          />
-          {/* Owner app on a phone */}
-          <PhoneFrame
-            src="/projects/hamilton-textiles/admin-dashboard.png"
-            className="absolute bottom-0 right-0 w-[24%] rotate-[3deg] transition-transform duration-slow ease-out-expo group-hover:-translate-y-2 group-hover:rotate-[5deg]"
-          />
-        </div>
-
-        <div className="mt-6 flex items-end justify-between gap-6 border-t border-border pt-5">
-          <div>
-            <p className="type-eyebrow">Featured · Launching soon</p>
-            <p className="type-title mt-2">Hamilton Textiles</p>
-            <p className="type-caption mt-1 max-w-sm">A bilingual fabric shop selling by the metre, plus the app its owner runs it from.</p>
-          </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-accent">
-            Case study <ArrowRight className="size-4 transition-transform duration-base group-hover:translate-x-0.5" aria-hidden="true" />
-          </span>
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
-
-function PhoneFrame({ src, className }: { src: string; className?: string }) {
-  return (
-    <div aria-hidden="true" className={`rounded-[1.4rem] border border-border bg-[#1c2420] p-[5px] shadow-elevated ${className ?? ""}`}>
-      <div className="relative aspect-[390/815] overflow-hidden rounded-[1.1rem]">
-        <Image src={src} alt="" fill sizes="(min-width: 1024px) 12vw, 25vw" className="object-cover object-top" />
-      </div>
-    </div>
-  );
-}
-
-function BrowserFrame({ url, src, className, priority, aspect = "aspect-[1900/866]" }: { url: string; src: string; className?: string; priority?: boolean; aspect?: string }) {
-  return (
-    <div aria-hidden="true" className={`overflow-hidden rounded-xl border border-border bg-card shadow-elevated ${className ?? ""}`}>
-      <div className="flex items-center gap-3 border-b border-border bg-muted/70 px-3 py-2">
-        <div className="flex gap-1.5"><span className="size-2 rounded-full bg-foreground/15" /><span className="size-2 rounded-full bg-foreground/15" /><span className="size-2 rounded-full bg-foreground/15" /></div>
-        <span className="truncate rounded-md bg-background/60 px-2.5 py-0.5 font-mono text-[0.65rem] text-muted-foreground">{url}</span>
-      </div>
-      <div className={`relative ${aspect}`}>
-        <Image src={src} alt="" fill priority={priority} sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top brightness-[0.9]" />
-      </div>
-    </div>
   );
 }
