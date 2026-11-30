@@ -6,7 +6,7 @@ export const projects: Project[] = [
     slug: "hamilton-textiles",
     title: "Hamilton Textiles",
     shortDescription: "An online fabric shop and owner app for a textile store in Riffa, Bahrain, selling by the metre in English and Arabic.",
-    longDescription: "Hamilton Textiles takes a neighbourhood fabric shop online: a bilingual storefront where customers buy fabric cut to length, and an installable app the owner uses to run stock, orders and customers from their phone.",
+    longDescription: "Hamilton Textiles takes a neighbourhood fabric shop online: a storefront where customers buy fabric cut to length, in English or Arabic, and an installable app the owner uses to run stock, orders and customers from their phone.",
     projectType: "Commerce & operations system",
     status: "Live",
     year: 2026,

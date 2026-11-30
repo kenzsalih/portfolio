@@ -1,8 +1,9 @@
-import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, FileText, Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
 import { contact } from "@/constants/contact";
+import { resumeHref } from "@/constants/navigation";
 import { FooterNav } from "@/components/layout/footer-nav";
 
 const socialLinkClasses = "inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
@@ -16,11 +17,16 @@ export function Footer() {
       </div>
       <div className="flex flex-col gap-6 sm:items-end">
         <FooterNav />
-        <ul className="-ml-2 flex items-center gap-1 sm:-mr-2 sm:ml-0" aria-label="Social links">
-          <li><a href={`mailto:${contact.email}`} aria-label="Email" className={socialLinkClasses}><Mail className="size-4" aria-hidden="true" /></a></li>
-          <li><a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={socialLinkClasses}><Github className="size-4" aria-hidden="true" /></a></li>
-          {contact.linkedin ? <li><a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={socialLinkClasses}><Linkedin className="size-4" aria-hidden="true" /></a></li> : null}
-        </ul>
+        <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+          <ul className="-ml-2 flex items-center gap-1 sm:ml-0" aria-label="Social links">
+            <li><a href={`mailto:${contact.email}`} aria-label="Email" className={socialLinkClasses}><Mail className="size-4" aria-hidden="true" /></a></li>
+            <li><a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={socialLinkClasses}><Github className="size-4" aria-hidden="true" /></a></li>
+            {contact.linkedin ? <li><a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={socialLinkClasses}><Linkedin className="size-4" aria-hidden="true" /></a></li> : null}
+          </ul>
+          <Link href={resumeHref} className="inline-flex h-9 items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-3.5 text-sm font-medium text-accent transition-[background-color,border-color,transform] duration-base ease-out-expo hover:-translate-y-0.5 hover:border-accent/50 hover:bg-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <FileText className="size-4" aria-hidden="true" /> Resume
+          </Link>
+        </div>
       </div>
     </Container>
     <Container size="wide" className="flex items-center justify-between gap-4 border-t border-border py-6">

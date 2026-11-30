@@ -22,7 +22,7 @@ export const heroCards: HeroCard[] = [
     title: "A few things about me, one card at a time.",
     body: "Drag a card away, swipe it on your phone, or use the arrows below.",
     tint: "36 78% 57%",
-    photos: [{ src: "/about/portrait-cafe.jpg", alt: "Black-and-white photo of Kenz at a café table, looking to the side and smiling", caption: "Hey there" }],
+    photos: [{ src: "/about/portrait-cafe.jpg", alt: "Black-and-white photo of Kenz at a café table, looking to the side and smiling", caption: "Caught mid-thought" }],
   },
   {
     id: "shipped",
@@ -40,15 +40,6 @@ export const heroCards: HeroCard[] = [
     title: "I’ll drive an hour for a good grills place.",
     body: "If you know one worth the trip, tell me. It’s a better opener than most cover letters.",
     tint: "8 75% 63%",
-  },
-  {
-    id: "metres",
-    kind: "text",
-    eyebrow: "Ask me about",
-    title: "Why a fabric shop needs 0.5 m steps.",
-    body: "Selling by the metre changes the cart, the stock, the shipping and the reports. Getting that unit right early saved rework everywhere.",
-    tint: "205 80% 64%",
-    link: { label: "Hamilton Textiles", href: "/projects/hamilton-textiles" },
   },
   {
     id: "detectme",

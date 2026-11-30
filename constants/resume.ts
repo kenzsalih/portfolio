@@ -159,7 +159,7 @@ export const education = {
   degree: "B.Tech in Computer Science and Engineering",
   school: "Government Engineering College, Idukki",
   period: "2022 – 2026",
-  detail: "CGPA 7.2",
+  detail: "CGPA 7.21",
 };
 
 export const certifications: { title: string; issuer: string; date: string; note?: string; href?: string }[] = [
