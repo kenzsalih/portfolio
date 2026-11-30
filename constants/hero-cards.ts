@@ -22,7 +22,7 @@ export const heroCards: HeroCard[] = [
     title: "A few things about me, one card at a time.",
     body: "Drag a card away, swipe it on your phone, or use the arrows below.",
     tint: "36 78% 57%",
-    photos: [{ src: "/about/portrait-cafe.jpg", alt: "Black-and-white photo of Kenz at a café table, looking to the side and smiling", caption: "Caught mid-thought" }],
+    photos: [{ src: "/about/portrait-cafe.jpg", alt: "Black-and-white photo of Kenz at a café table, looking to the side and smiling", caption: "Hi there" }],
   },
   {
     id: "shipped",
